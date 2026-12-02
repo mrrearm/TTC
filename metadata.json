@@ -1,0 +1,6 @@
+{
+  "name": "Tap To Chat",
+  "description": "Messaggistica Bluetooth offline con crittografia end-to-end per testo, immagini, video e file senza connessione internet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #090B0E;
+  --color-charcoal: #12151B;
+  --color-graphite: #1A1F28;
+  --color-slate-line: #262D3B;
+  --color-aqua: #00E5CC;
+  --color-aqua-bright: #33F5E0;
+  --color-aqua-muted: #00B8A3;
+  --color-aqua-ink: #031B18;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #090B0E;
+    color: #F1F5F9;
+    font-family: var(--font-sans);
+    letter-spacing: 0.008em;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Subtle custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 204, 0.35);
+}
+
+/* Radar proximity ripple animation (GPU transform + opacity only) */
+@keyframes ttc-radar-ring {
+  0% {
+    transform: scale(0.32);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.02);
+    opacity: 0;
+  }
+}
+
+.animate-radar-ring {
+  animation: ttc-radar-ring 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-radar-ring-delayed {
+  animation: ttc-radar-ring 3.2s cubic-bezier(0.16, 1, 0.3, 1) 1.06s infinite;
+}
+
+.animate-radar-ring-delayed-2 {
+  animation: ttc-radar-ring 3.2s cubic-bezier(0.16, 1, 0.3, 1) 2.12s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-radar-ring,
+  .animate-radar-ring-delayed,
+  .animate-radar-ring-delayed-2 {
+    animation: none;
+    opacity: 0.2;
+  }
+}
+
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+}
+
+.px-safe {
+  padding-left: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+  padding-right: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+}

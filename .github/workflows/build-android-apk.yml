@@ -1,0 +1,91 @@
+name: Build Tap To Chat Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: 'Pubblica anche nella sezione Releases di GitHub'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Compila APK Android (Tap To Chat)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Build Tap To Chat web bundle
+        run: npm run build
+
+      - name: Generate and sync Capacitor Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+          node scripts/configure-android.mjs
+
+      - name: Build Android APK with Gradle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Prepare APK output
+        run: |
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk release/TapToChat-debug.apk
+
+      - name: Upload TapToChat APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TapToChat-Android-APK
+          path: release/TapToChat-debug.apk
+          retention-days: 90
+
+      - name: Publish APK to GitHub Releases
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.create_release == true)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('apk-build-{0}', github.run_number) }}
+          name: Tap To Chat Android APK (${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('Build #{0}', github.run_number) }})
+          body: |
+            ### Tap To Chat (TTC) — APK Android
+            Messaggistica Bluetooth offline con crittografia end-to-end (ECDH P-256 + AES-256-GCM) per messaggi, immagini, video e file.
+
+            **Installazione su Android:**
+            1. Scarica `TapToChat-debug.apk` dagli asset qui sotto.
+            2. Apri il file sul tuo dispositivo Android e consenti l'installazione da questa origine.
+            3. Ripeti sul secondo dispositivo vicino per comunicare in sicurezza senza connessione internet.
+          files: release/TapToChat-debug.apk
