@@ -8,7 +8,7 @@
   "android": {
     "backgroundColor": "#090B0E",
     "allowMixedContent": false,
-    "captureInput": true
+    "captureInput": false
   },
   "plugins": {
     "SystemBars": {

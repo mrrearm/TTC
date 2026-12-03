@@ -37,9 +37,23 @@ if (missingPermissions.length > 0) {
     '</manifest>',
     `\n    <!-- Tap To Chat Bluetooth LE & Offline Proximity Permissions -->\n${missingPermissions.join('\n')}\n</manifest>`
   );
-  fs.writeFileSync(manifestPath, manifest, 'utf8');
   console.log(`Added ${missingPermissions.length} Bluetooth/Nearby permissions to AndroidManifest.xml`);
 }
+
+if (!manifest.includes('android:windowSoftInputMode=')) {
+  manifest = manifest.replace(
+    /<activity\b([^>]*android:name="[^"]*MainActivity"[^>]*)>/,
+    '<activity$1 android:windowSoftInputMode="adjustResize">'
+  );
+  console.log('Set android:windowSoftInputMode="adjustResize" on MainActivity');
+} else {
+  manifest = manifest.replace(
+    /android:windowSoftInputMode="[^"]*"/,
+    'android:windowSoftInputMode="adjustResize"'
+  );
+}
+
+fs.writeFileSync(manifestPath, manifest, 'utf8');
 
 // 2. Write Native Android Bluetooth Plugin (TtcBluetoothPlugin.java)
 // Handles Android 12+ runtime permissions, native "Enable Bluetooth" dialog, and real BLE scanning inside WebView.

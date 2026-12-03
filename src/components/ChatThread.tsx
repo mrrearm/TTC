@@ -10,6 +10,7 @@ import {
   Lock,
   PanelRight,
   Paperclip,
+  Plus,
   Send,
   ShieldCheck,
   Upload,
@@ -52,7 +53,8 @@ export const ChatThread: React.FC<ChatThreadProps> = ({
   onSendFile,
   onVerifyToggle,
 }) => {
-  const [draft, setDraft] = useState('');
+  const [hasDraft, setHasDraft] = useState(false);
+  const [showAttachMenu, setShowAttachMenu] = useState(false);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
   const [pendingPreviewUrl, setPendingPreviewUrl] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -60,9 +62,26 @@ export const ChatThread: React.FC<ChatThreadProps> = ({
   const [inspectedMsgId, setInspectedMsgId] = useState<string | null>(null);
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
   const videoInputRef = useRef<HTMLInputElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const syncTextareaHeight = () => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 144)}px`;
+  };
+
+  const resetComposerInput = () => {
+    const el = textareaRef.current;
+    if (el) {
+      el.value = '';
+      el.style.height = 'auto';
+    }
+    setHasDraft(false);
+  };
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -70,6 +89,10 @@ export const ChatThread: React.FC<ChatThreadProps> = ({
       el.scrollTop = el.scrollHeight;
     }
   }, [messages.length, peer.id, peer.isTyping]);
+
+  useEffect(() => {
+    setShowAttachMenu(false);
+  }, [peer.id]);
 
   useEffect(() => {
     if (!pendingFile) {
@@ -84,26 +107,29 @@ export const ChatThread: React.FC<ChatThreadProps> = ({
     setPendingPreviewUrl(null);
   }, [pendingFile]);
 
-  const handleSubmit = (e?: React.FormEvent) => {
-    e?.preventDefault();
-    const trimmed = draft.trim();
+  const handleSend = () => {
+    const rawValue = textareaRef.current?.value ?? '';
+    const trimmed = rawValue.trim();
 
     if (pendingFile) {
       onSendFile(pendingFile, trimmed || undefined);
       setPendingFile(null);
-      setDraft('');
+      setShowAttachMenu(false);
+      resetComposerInput();
       return;
     }
 
     if (!trimmed) return;
     onSendText(trimmed);
-    setDraft('');
+    setShowAttachMenu(false);
+    resetComposerInput();
   };
 
   const handleFilePicked = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       setPendingFile(file);
+      setShowAttachMenu(false);
     }
     e.target.value = '';
   };
@@ -114,14 +140,14 @@ export const ChatThread: React.FC<ChatThreadProps> = ({
     const file = e.dataTransfer.files?.[0];
     if (file) {
       setPendingFile(file);
+      setShowAttachMenu(false);
     }
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      handleSubmit();
-    }
+  const handleComposerInput = (e: React.FormEvent<HTMLTextAreaElement>) => {
+    const value = e.currentTarget.value;
+    setHasDraft(value.trim().length > 0);
+    syncTextareaHeight();
   };
 
   const triggerDownload = (url: string, name: string) => {
@@ -477,10 +503,7 @@ export const ChatThread: React.FC<ChatThreadProps> = ({
       )}
 
       {/* Composer Footer */}
-      <form
-        onSubmit={handleSubmit}
-        className="shrink-0 border-t border-white/[0.07] bg-[#12151B] px-3 py-3 sm:px-5"
-      >
+      <div className="shrink-0 border-t border-white/[0.07] bg-[#12151B] px-3 py-2.5 sm:px-5 sm:py-3">
         <input
           ref={imageInputRef}
           type="file"
@@ -502,9 +525,55 @@ export const ChatThread: React.FC<ChatThreadProps> = ({
           className="hidden"
         />
 
+        {/* Compact Mobile Attachment Tray (opens cleanly above input so textarea stays wide) */}
+        {showAttachMenu && (
+          <div className="mb-2.5 grid grid-cols-3 gap-2 sm:hidden">
+            <button
+              type="button"
+              onClick={() => imageInputRef.current?.click()}
+              className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#1A1F28] px-3 text-xs font-medium text-slate-200 active:bg-[#232A36] cursor-pointer"
+            >
+              <ImageIcon className="h-4 w-4 text-[#00E5CC] shrink-0" />
+              <span>Immagine</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => videoInputRef.current?.click()}
+              className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#1A1F28] px-3 text-xs font-medium text-slate-200 active:bg-[#232A36] cursor-pointer"
+            >
+              <Film className="h-4 w-4 text-[#00E5CC] shrink-0" />
+              <span>Video</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#1A1F28] px-3 text-xs font-medium text-slate-200 active:bg-[#232A36] cursor-pointer"
+            >
+              <Paperclip className="h-4 w-4 text-[#00E5CC] shrink-0" />
+              <span>File</span>
+            </button>
+          </div>
+        )}
+
         <div className="flex items-end gap-2">
-          {/* Attachment action buttons */}
-          <div className="flex items-center gap-0.5 shrink-0">
+          {/* Mobile single compact attach toggle (leaves full width for message box) */}
+          <button
+            type="button"
+            onClick={() => setShowAttachMenu((v) => !v)}
+            title="Allega immagine, video o file"
+            aria-label="Allega immagine, video o file"
+            aria-expanded={showAttachMenu}
+            className={`flex sm:hidden min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border transition-colors cursor-pointer ${
+              showAttachMenu
+                ? 'border-[#00E5CC]/50 bg-[#00E5CC]/15 text-[#00E5CC]'
+                : 'border-white/10 bg-[#1A1F28] text-slate-300'
+            }`}
+          >
+            {showAttachMenu ? <X className="h-5 w-5" /> : <Plus className="h-5 w-5" />}
+          </button>
+
+          {/* Desktop direct attachment buttons */}
+          <div className="hidden sm:flex items-center gap-0.5 shrink-0">
             <button
               type="button"
               onClick={() => imageInputRef.current?.click()}
@@ -534,33 +603,46 @@ export const ChatThread: React.FC<ChatThreadProps> = ({
             </button>
           </div>
 
-          {/* Input Field */}
+          {/* Uncontrolled IME-safe auto-growing textarea (Enter inserts newline, never sends) */}
           <div className="flex-1 min-w-0">
             <textarea
+              ref={textareaRef}
               rows={1}
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              onKeyDown={handleKeyDown}
+              defaultValue=""
+              onInput={handleComposerInput}
+              onFocus={() => {
+                setShowAttachMenu(false);
+                setTimeout(() => {
+                  if (scrollRef.current) {
+                    scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+                  }
+                }, 150);
+              }}
+              enterKeyHint="enter"
+              autoCapitalize="sentences"
+              autoCorrect="on"
+              spellCheck
               placeholder={
                 pendingFile
                   ? 'Aggiungi una didascalia cifrata...'
-                  : `Scrivi a ${peer.name} (offline E2E)...`
+                  : 'Scrivi un messaggio...'
               }
-              className="block w-full resize-none rounded-xl border border-white/10 bg-[#1A1F28] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#00E5CC]/60 focus:outline-none min-h-[44px] max-h-32"
+              className="block w-full resize-none overflow-y-auto rounded-xl border border-white/12 bg-[#1A1F28] px-3.5 py-2.5 text-[16px] leading-snug text-white placeholder:text-slate-500 focus:border-[#00E5CC]/60 focus:outline-none min-h-[44px] max-h-36"
             />
           </div>
 
-          {/* Send CTA */}
+          {/* Send CTA (only this button sends the message) */}
           <button
-            type="submit"
-            disabled={!draft.trim() && !pendingFile}
+            type="button"
+            onClick={handleSend}
+            disabled={!hasDraft && !pendingFile}
             aria-label="Invia messaggio crittografato"
             className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl bg-[#00E5CC] text-[#031B18] hover:bg-[#33F5E0] disabled:bg-[#1A1F28] disabled:text-slate-600 transition-colors cursor-pointer"
           >
             <Send className="h-4 w-4" />
           </button>
         </div>
-      </form>
+      </div>
 
       {/* Fullscreen Image Lightbox */}
       {lightboxImage && (
