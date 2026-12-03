@@ -433,3 +433,24 @@ if (fs.existsSync(valuesDir)) {
 
   console.log('Configured Android obsidian & aqua splash theme colors and status bar styles');
 }
+
+// 6. Prepend Google's official Maven Central mirror before mavenCentral() to prevent 429 rate-limit failures in CI
+const gradleFilesToPatch = [
+  path.join(rootDir, 'android', 'build.gradle'),
+  path.join(rootDir, 'node_modules', '@capacitor', 'android', 'capacitor', 'build.gradle'),
+];
+const googleMirrorUrl = 'https://maven-central.storage-download.googleapis.com/maven2/';
+
+for (const gradlePath of gradleFilesToPatch) {
+  if (!fs.existsSync(gradlePath)) continue;
+  let content = fs.readFileSync(gradlePath, 'utf8');
+  if (!content.includes(googleMirrorUrl)) {
+    content = content.replace(
+      /mavenCentral\(\)/g,
+      `maven { url "${googleMirrorUrl}" }\n        mavenCentral()`
+    );
+    fs.writeFileSync(gradlePath, content, 'utf8');
+    console.log(`Configured Google Maven Central mirror in ${path.relative(rootDir, gradlePath)}`);
+  }
+}
+

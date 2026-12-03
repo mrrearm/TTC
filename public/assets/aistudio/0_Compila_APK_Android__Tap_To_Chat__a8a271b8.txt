@@ -1,0 +1,480 @@
+﻿2026-12-03T03:33:59.0215619Z Current runner version: '2.338.2'
+2026-12-03T03:33:59.0234777Z ##[group]Runner Image Provisioner
+2026-12-03T03:33:59.0235538Z Hosted Compute Agent
+2026-12-03T03:33:59.0235992Z Version: 20261111.635
+2026-12-03T03:33:59.0236477Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T03:33:59.0237007Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T03:33:59.0237486Z Worker ID: {6ae2e8b6-b101-427d-9cb4-37fd0dd0dbd5}
+2026-12-03T03:33:59.0238016Z Region: us-west-2
+2026-12-03T03:33:59.0238421Z Cloud: AWS
+2026-12-03T03:33:59.0238807Z ##[endgroup]
+2026-12-03T03:33:59.0239819Z ##[group]Operating System
+2026-12-03T03:33:59.0240260Z Ubuntu
+2026-12-03T03:33:59.0240837Z 26.04.1
+2026-12-03T03:33:59.0241218Z LTS
+2026-12-03T03:33:59.0241589Z ##[endgroup]
+2026-12-03T03:33:59.0241991Z ##[group]Runner Image
+2026-12-03T03:33:59.0242425Z Image: ubuntu-26.04
+2026-12-03T03:33:59.0242835Z Version: 20261122.9.1
+2026-12-03T03:33:59.0244037Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T03:33:59.0245151Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-03T03:33:59.0245838Z ##[endgroup]
+2026-12-03T03:33:59.0246672Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T03:33:59.0248417Z Contents: write
+2026-12-03T03:33:59.0248843Z Metadata: read
+2026-12-03T03:33:59.0249239Z ##[endgroup]
+2026-12-03T03:33:59.0250761Z Secret source: Actions
+2026-12-03T03:33:59.0251480Z Cache mode: write
+2026-12-03T03:33:59.0251960Z Prepare workflow directory
+2026-12-03T03:33:59.0485580Z Prepare all required actions
+2026-12-03T03:33:59.0538970Z Getting action download info
+2026-12-03T03:33:59.5648890Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T03:34:01.1648392Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-03T03:34:01.3234563Z Download action repository 'actions/setup-java@v5' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+2026-12-03T03:34:01.7394078Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T03:34:02.0126315Z Download action repository 'softprops/action-gh-release@v2' (SHA:3bb12739c298aeb8a4eeaf626c5b8d85266b0e65)
+2026-12-03T03:34:02.3975168Z Complete job name: Compila APK Android (Tap To Chat)
+2026-12-03T03:34:02.4717477Z ##[group]Run actions/checkout@v4
+2026-12-03T03:34:02.4718456Z with:
+2026-12-03T03:34:02.4719106Z   repository: mrrearm/TTC
+2026-12-03T03:34:02.4725029Z   token: ***
+2026-12-03T03:34:02.4725716Z   ssh-strict: true
+2026-12-03T03:34:02.4726363Z   ssh-user: git
+2026-12-03T03:34:02.4727013Z   persist-credentials: true
+2026-12-03T03:34:02.4727726Z   clean: true
+2026-12-03T03:34:02.4728407Z   sparse-checkout-cone-mode: true
+2026-12-03T03:34:02.4729172Z   fetch-depth: 1
+2026-12-03T03:34:02.4729813Z   fetch-tags: false
+2026-12-03T03:34:02.4730456Z   show-progress: true
+2026-12-03T03:34:02.4731101Z   lfs: false
+2026-12-03T03:34:02.4731724Z   submodules: false
+2026-12-03T03:34:02.4732413Z   set-safe-directory: true
+2026-12-03T03:34:02.4733137Z   allow-unsafe-pr-checkout: false
+2026-12-03T03:34:02.4734260Z ##[endgroup]
+2026-12-03T03:34:06.6746592Z Syncing repository: mrrearm/TTC
+2026-12-03T03:34:06.6748079Z ##[group]Getting Git version info
+2026-12-03T03:34:06.6748551Z Working directory is '/home/runner/work/TTC/TTC'
+2026-12-03T03:34:06.6749117Z [command]/usr/bin/git version
+2026-12-03T03:34:06.6757000Z git version 2.56.1
+2026-12-03T03:34:06.6769627Z ##[endgroup]
+2026-12-03T03:34:06.6780984Z Temporarily overriding HOME='/home/runner/work/_temp/23a5093b-f70f-47f5-b038-80d47a1b7957' before making global git config changes
+2026-12-03T03:34:06.6781769Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T03:34:06.6784715Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/TTC/TTC
+2026-12-03T03:34:06.7179079Z Deleting the contents of '/home/runner/work/TTC/TTC'
+2026-12-03T03:34:06.7188883Z ##[group]Initializing the repository
+2026-12-03T03:34:06.7189481Z [command]/usr/bin/git init /home/runner/work/TTC/TTC
+2026-12-03T03:34:06.7935860Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T03:34:06.7936392Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T03:34:06.7936833Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T03:34:06.7937155Z hint: call:
+2026-12-03T03:34:06.7937313Z hint:
+2026-12-03T03:34:06.7937587Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T03:34:06.7937821Z hint:
+2026-12-03T03:34:06.7938062Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T03:34:06.7938443Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T03:34:06.7938716Z hint:
+2026-12-03T03:34:06.7938889Z hint: 	git branch -m <name>
+2026-12-03T03:34:06.7939067Z hint:
+2026-12-03T03:34:06.7939327Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T03:34:06.7956119Z Initialized empty Git repository in /home/runner/work/TTC/TTC/.git/
+2026-12-03T03:34:06.7965312Z [command]/usr/bin/git remote add origin https://github.com/mrrearm/TTC
+2026-12-03T03:34:06.8033608Z ##[endgroup]
+2026-12-03T03:34:06.8034231Z ##[group]Disabling automatic garbage collection
+2026-12-03T03:34:06.8037254Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T03:34:06.8060781Z ##[endgroup]
+2026-12-03T03:34:06.8061201Z ##[group]Setting up auth
+2026-12-03T03:34:06.8066410Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T03:34:06.8088449Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T03:34:07.1568119Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T03:34:07.1594257Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T03:34:07.1773363Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T03:34:07.1796702Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T03:34:07.1974677Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T03:34:07.2000360Z ##[endgroup]
+2026-12-03T03:34:07.2000739Z ##[group]Fetching the repository
+2026-12-03T03:34:07.2006607Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d357bce64d3bd9e74a903051571118e814674bf5:refs/remotes/origin/main
+2026-12-03T03:34:08.1960709Z From https://github.com/mrrearm/TTC
+2026-12-03T03:34:08.1961293Z  * [new ref]         d357bce64d3bd9e74a903051571118e814674bf5 -> origin/main
+2026-12-03T03:34:08.1965203Z ##[endgroup]
+2026-12-03T03:34:08.1965610Z ##[group]Determining the checkout info
+2026-12-03T03:34:08.1969425Z ##[endgroup]
+2026-12-03T03:34:08.1971052Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T03:34:08.2029387Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T03:34:08.2051235Z ##[group]Checking out the ref
+2026-12-03T03:34:08.2054289Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-03T03:34:08.2314192Z Switched to a new branch 'main'
+2026-12-03T03:34:08.2325880Z branch 'main' set up to track 'origin/main'.
+2026-12-03T03:34:08.2331851Z ##[endgroup]
+2026-12-03T03:34:08.2376284Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T03:34:08.2393917Z d357bce64d3bd9e74a903051571118e814674bf5
+2026-12-03T03:34:08.2597789Z ##[group]Run actions/setup-node@v4
+2026-12-03T03:34:08.2598008Z with:
+2026-12-03T03:34:08.2598306Z   node-version: 24
+2026-12-03T03:34:08.2598470Z   always-auth: false
+2026-12-03T03:34:08.2598671Z   check-latest: false
+2026-12-03T03:34:08.2600512Z   token: ***
+2026-12-03T03:34:08.2600671Z ##[endgroup]
+2026-12-03T03:34:08.7110475Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-03T03:34:08.7115081Z (node:2353) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T03:34:08.7115596Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T03:34:08.7116281Z ##[group]Environment details
+2026-12-03T03:34:14.3413981Z node: v24.22.3
+2026-12-03T03:34:14.3414661Z npm: 11.19.1
+2026-12-03T03:34:14.3415425Z yarn: 1.22.22
+2026-12-03T03:34:14.3416640Z ##[endgroup]
+2026-12-03T03:34:14.3568187Z ##[group]Run actions/setup-java@v5
+2026-12-03T03:34:14.3568403Z with:
+2026-12-03T03:34:14.3568563Z   distribution: temurin
+2026-12-03T03:34:14.3568735Z   java-version: 21
+2026-12-03T03:34:14.3568896Z   java-package: jdk
+2026-12-03T03:34:14.3569124Z   check-latest: false
+2026-12-03T03:34:14.3569287Z   set-default: true
+2026-12-03T03:34:14.3569456Z   verify-signature: false
+2026-12-03T03:34:14.3569637Z   server-id: github
+2026-12-03T03:34:14.3569808Z   server-username: GITHUB_ACTOR
+2026-12-03T03:34:14.3570010Z   server-password: GITHUB_TOKEN
+2026-12-03T03:34:14.3570214Z   overwrite-settings: true
+2026-12-03T03:34:14.3570403Z   job-status: success
+2026-12-03T03:34:14.3572366Z   token: ***
+2026-12-03T03:34:14.3572546Z   show-download-progress: false
+2026-12-03T03:34:14.3572744Z ##[endgroup]
+2026-12-03T03:34:14.5044595Z ##[group]Installed distributions
+2026-12-03T03:34:14.5504757Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-03T03:34:14.5505583Z Setting Java 21.0.13+2 as the default
+2026-12-03T03:34:14.5508204Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-03T03:34:14.5561252Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-03T03:34:14.5561540Z 
+2026-12-03T03:34:14.5561686Z Java configuration:
+2026-12-03T03:34:14.5561995Z   Distribution: temurin
+2026-12-03T03:34:14.5562261Z   Version: 21.0.13+2
+2026-12-03T03:34:14.5562659Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-03T03:34:14.5562964Z 
+2026-12-03T03:34:14.5563318Z ##[endgroup]
+2026-12-03T03:34:14.5569015Z Creating settings.xml with server-id: github
+2026-12-03T03:34:14.5584569Z Writing to /home/runner/.m2/settings.xml
+2026-12-03T03:34:14.5585302Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-03T03:34:14.5723036Z ##[group]Run SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+2026-12-03T03:34:14.5723820Z [36;1mSDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"[0m
+2026-12-03T03:34:14.5724237Z [36;1mecho "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"[0m
+2026-12-03T03:34:14.5724632Z [36;1mecho "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "$GITHUB_ENV"[0m
+2026-12-03T03:34:14.5725194Z [36;1myes | "${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true[0m
+2026-12-03T03:34:14.9969520Z shell: /usr/bin/bash -e {0}
+2026-12-03T03:34:14.9969743Z env:
+2026-12-03T03:34:14.9969985Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-03T03:34:14.9970330Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-03T03:34:14.9970600Z   MAVEN_ARGS: -ntp
+2026-12-03T03:34:14.9970759Z ##[endgroup]
+2026-12-03T03:34:24.8089590Z yes: standard output: Broken pipe
+2026-12-03T03:34:24.8121756Z ##[group]Run npm install --legacy-peer-deps
+2026-12-03T03:34:24.8122022Z [36;1mnpm install --legacy-peer-deps[0m
+2026-12-03T03:34:24.8154250Z shell: /usr/bin/bash -e {0}
+2026-12-03T03:34:24.8154472Z env:
+2026-12-03T03:34:24.8154723Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-03T03:34:24.8155083Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-03T03:34:24.8155361Z   MAVEN_ARGS: -ntp
+2026-12-03T03:34:24.8155686Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T03:34:24.8155916Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T03:34:24.8156128Z ##[endgroup]
+2026-12-03T03:34:41.6961245Z npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+2026-12-03T03:34:42.2392177Z npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-12-03T03:34:43.8875922Z 
+2026-12-03T03:34:43.8876720Z added 579 packages, and audited 586 packages in 19s
+2026-12-03T03:34:43.8876987Z 
+2026-12-03T03:34:43.8877153Z 130 packages are looking for funding
+2026-12-03T03:34:43.8878659Z   run `npm fund` for details
+2026-12-03T03:34:43.8926353Z 
+2026-12-03T03:34:43.8926787Z 5 vulnerabilities (4 moderate, 1 high)
+2026-12-03T03:34:43.8927020Z 
+2026-12-03T03:34:43.8927264Z To address issues that do not require attention, run:
+2026-12-03T03:34:43.8927592Z   npm audit fix
+2026-12-03T03:34:43.8927709Z 
+2026-12-03T03:34:43.8928010Z To address all issues (including breaking changes), run:
+2026-12-03T03:34:43.8928283Z   npm audit fix --force
+2026-12-03T03:34:43.8928396Z 
+2026-12-03T03:34:43.8928487Z Run `npm audit` for details.
+2026-12-03T03:34:43.8934998Z npm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:
+2026-12-03T03:34:43.8935667Z npm warn install-scripts   @google/genai@2.32.0 (preinstall: echo 'preinstall: no-op')
+2026-12-03T03:34:43.8936226Z npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)
+2026-12-03T03:34:43.8936756Z npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+2026-12-03T03:34:43.8937179Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+2026-12-03T03:34:43.8937519Z npm warn install-scripts
+2026-12-03T03:34:43.8937958Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-12-03T03:34:43.9262456Z ##[group]Run npm run build
+2026-12-03T03:34:43.9262693Z [36;1mnpm run build[0m
+2026-12-03T03:34:43.9293231Z shell: /usr/bin/bash -e {0}
+2026-12-03T03:34:43.9293571Z env:
+2026-12-03T03:34:43.9293827Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-03T03:34:43.9294182Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-03T03:34:43.9294458Z   MAVEN_ARGS: -ntp
+2026-12-03T03:34:43.9294646Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T03:34:43.9294868Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T03:34:43.9295079Z ##[endgroup]
+2026-12-03T03:34:44.0451173Z 
+2026-12-03T03:34:44.0451634Z > react-example@0.0.0 build
+2026-12-03T03:34:44.0451931Z > vite build
+2026-12-03T03:34:44.0452040Z 
+2026-12-03T03:34:44.2476231Z [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+2026-12-03T03:34:44.2477777Z   - `__dirname` (vite.config.ts:99:40). Use `import.meta.dirname` instead
+2026-12-03T03:34:44.2504832Z Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+2026-12-03T03:34:44.2759311Z [36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
+2026-12-03T03:34:44.2835199Z transforming...
+2026-12-03T03:34:44.4121572Z ✓ 1708 modules transformed.
+2026-12-03T03:34:44.4440698Z rendering chunks...
+2026-12-03T03:34:44.4863687Z computing gzip size...
+2026-12-03T03:34:44.4909802Z dist/registerSW.js                                                  0.13 kB
+2026-12-03T03:34:44.4910302Z dist/manifest.webmanifest                                           0.55 kB
+2026-12-03T03:34:44.4910982Z dist/index.html                                                     2.01 kB │ gzip:   0.84 kB
+2026-12-03T03:34:44.4911370Z dist/assets/ttc_app_icon_1796244551501-axd2aEti.jpg               479.31 kB
+2026-12-03T03:34:44.4912004Z dist/assets/e2ee_privacy_vault_1796267575018-BJ7XVTX1.jpg         571.41 kB
+2026-12-03T03:34:44.4912383Z dist/assets/hero_tap_to_chat_devices_1796267575097-Cwmyp9YN.jpg   627.85 kB
+2026-12-03T03:34:44.4912774Z dist/assets/sample_architecture_photo_1796244554403-63bBnHMj.jpg  781.67 kB
+2026-12-03T03:34:44.4913228Z dist/assets/sample_mountain_photo_1796244555963-DPBFURBF.jpg      837.15 kB
+2026-12-03T03:34:44.4914026Z dist/assets/index-B_pySwAy.css                                     42.30 kB │ gzip:   7.97 kB
+2026-12-03T03:34:44.4914715Z dist/assets/index-ki-YGniF.js                                     379.23 kB │ gzip: 111.52 kB
+2026-12-03T03:34:44.4915010Z 
+2026-12-03T03:34:44.4915424Z [32m✓ built in 215ms[39m
+2026-12-03T03:34:45.7891250Z 
+2026-12-03T03:34:45.7892403Z [36mPWA v2.0.0[39m
+2026-12-03T03:34:45.7893027Z mode      [35mgenerateSW[39m
+2026-12-03T03:34:45.7894374Z precache  [32m27 entries[39m [2m(8009.92 KiB)[22m
+2026-12-03T03:34:45.7894725Z files generated
+2026-12-03T03:34:45.7895016Z   [2mdist/sw.js[22m
+2026-12-03T03:34:45.7895308Z   [2mdist/workbox-835c8c05.js[22m
+2026-12-03T03:34:45.8518778Z ##[group]Run if [ ! -d "android" ]; then
+2026-12-03T03:34:45.8519036Z [36;1mif [ ! -d "android" ]; then[0m
+2026-12-03T03:34:45.8519234Z [36;1m  npx cap add android[0m
+2026-12-03T03:34:45.8519411Z [36;1mfi[0m
+2026-12-03T03:34:45.8519566Z [36;1mnpx cap sync android[0m
+2026-12-03T03:34:45.8519770Z [36;1mnode scripts/configure-android.mjs[0m
+2026-12-03T03:34:45.8550815Z shell: /usr/bin/bash -e {0}
+2026-12-03T03:34:45.8551039Z env:
+2026-12-03T03:34:45.8551291Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-03T03:34:45.8551650Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-03T03:34:45.8551928Z   MAVEN_ARGS: -ntp
+2026-12-03T03:34:45.8552108Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T03:34:45.8552334Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T03:34:45.8552562Z ##[endgroup]
+2026-12-03T03:34:46.2175274Z ✔ Adding native android project in android in 21.39ms
+2026-12-03T03:34:46.2175917Z ✔ add in 21.91ms
+2026-12-03T03:34:46.2351772Z ✔ Copying web assets from dist to android/app/src/main/assets/public in 6.95ms
+2026-12-03T03:34:46.2356741Z ✔ Creating capacitor.config.json in android/app/src/main/assets in 435.74μs
+2026-12-03T03:34:46.2389269Z ✔ copy android in 14.91ms
+2026-12-03T03:34:46.2450660Z ✔ Updating Android plugins in 1.64ms
+2026-12-03T03:34:46.2505120Z ✔ update android in 9.04ms
+2026-12-03T03:34:46.2522729Z ✔ Syncing Gradle in 130.15μs
+2026-12-03T03:34:46.2532994Z [success] android platform added!
+2026-12-03T03:34:46.2533722Z Follow the Developer Workflow guide to get building:
+2026-12-03T03:34:46.2534206Z https://capacitorjs.com/docs/basics/workflow
+2026-12-03T03:34:46.5760588Z ✔ Copying web assets from dist to android/app/src/main/assets/public in 7.92ms
+2026-12-03T03:34:46.5765267Z ✔ Creating capacitor.config.json in android/app/src/main/assets in 382.48μs
+2026-12-03T03:34:46.5798159Z ✔ copy android in 16.08ms
+2026-12-03T03:34:46.5862638Z ✔ Updating Android plugins in 1.92ms
+2026-12-03T03:34:46.5974777Z ✔ update android in 15.23ms
+2026-12-03T03:34:46.6002382Z [info] Sync finished in 0.046s
+2026-12-03T03:34:46.6352746Z Added 9 Bluetooth/Nearby permissions to AndroidManifest.xml
+2026-12-03T03:34:46.6355990Z Set android:windowSoftInputMode="adjustResize" on MainActivity
+2026-12-03T03:34:46.6362095Z Generated native TtcBluetoothPlugin.java
+2026-12-03T03:34:46.6362768Z Updated MainActivity.java with TtcBluetoothPlugin & dark status bar configuration
+2026-12-03T03:34:46.6370714Z Updated TTC launcher icons in 5 mipmap folders
+2026-12-03T03:34:46.6371815Z Configured Android obsidian & aqua splash theme colors and status bar styles
+2026-12-03T03:34:46.6426935Z ##[group]Run chmod +x gradlew
+2026-12-03T03:34:46.6427258Z [36;1mchmod +x gradlew[0m
+2026-12-03T03:34:46.6427506Z [36;1m./gradlew assembleDebug[0m
+2026-12-03T03:34:46.6466602Z shell: /usr/bin/bash -e {0}
+2026-12-03T03:34:46.6466968Z env:
+2026-12-03T03:34:46.6467217Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-03T03:34:46.6467576Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-03T03:34:46.6467850Z   MAVEN_ARGS: -ntp
+2026-12-03T03:34:46.6468025Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T03:34:46.6468250Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T03:34:46.6468452Z ##[endgroup]
+2026-12-03T03:34:46.7404686Z Fetching distribution.
+2026-12-03T03:34:46.7429207Z Downloading https://services.gradle.org/distributions/gradle-9.8.2-all.zip
+2026-12-03T03:34:48.9174190Z .........................10%.........................20%.........................30%.........................40%..........................50%.........................60%.........................70%.........................80%..........................90%.........................100%
+2026-12-03T03:34:51.5746469Z 
+2026-12-03T03:34:51.5751557Z Welcome to Gradle 9.8.2!
+2026-12-03T03:34:51.5762587Z 
+2026-12-03T03:34:51.5763278Z Here are the highlights of this release:
+2026-12-03T03:34:51.5764025Z  - Java 27 support
+2026-12-03T03:34:51.5764411Z  - Maven mirror settings reuse
+2026-12-03T03:34:51.5764899Z  - Linked problem locations in build output
+2026-12-03T03:34:51.5765225Z 
+2026-12-03T03:34:51.5765649Z For more details see https://docs.gradle.org/9.8.2/release-notes.html
+2026-12-03T03:34:51.5766078Z 
+2026-12-03T03:34:51.6740326Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-12-03T03:35:00.0754390Z 
+2026-12-03T03:35:00.0784814Z FAILURE: Build failed with an exception.
+2026-12-03T03:35:00.0814130Z 
+2026-12-03T03:35:00.0814782Z * What went wrong:
+2026-12-03T03:35:00.0844679Z A problem occurred configuring root project 'android'.
+2026-12-03T03:35:00.0845341Z > Could not resolve all artifacts for configuration 'classpath'.
+2026-12-03T03:35:00.0874582Z    > Could not resolve org.jetbrains.kotlin:kotlin-stdlib:2.2.10.
+2026-12-03T03:35:00.0875111Z      Required by:
+2026-12-03T03:35:00.0875816Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:gradle-settings-api:9.4.1
+2026-12-03T03:35:00.0877071Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:gradle-settings-api:9.4.1 > com.android.tools.build:gradle-common-api:9.4.1
+2026-12-03T03:35:00.0878257Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:gradle-api:9.4.1
+2026-12-03T03:35:00.0879079Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0879895Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:builder:9.4.1
+2026-12-03T03:35:00.0881050Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:builder:9.4.1 > com.android.tools.build:manifest-merger:32.4.1
+2026-12-03T03:35:00.0882194Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:aaptcompiler:9.4.1
+2026-12-03T03:35:00.0883221Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.utp:gradle-work-action-api:32.4.1
+2026-12-03T03:35:00.0884461Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:builder-model:9.4.1
+2026-12-03T03:35:00.0885264Z       > Could not resolve org.jetbrains.kotlin:kotlin-stdlib:2.2.10.
+2026-12-03T03:35:00.0886125Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.pom'.
+2026-12-03T03:35:00.0887811Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.pom'.
+2026-12-03T03:35:00.0888563Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0889252Z    > Could not resolve com.google.guava:guava:33.4.0-jre.
+2026-12-03T03:35:00.0889625Z      Required by:
+2026-12-03T03:35:00.0890263Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:gradle-api:9.4.1
+2026-12-03T03:35:00.0891263Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:builder-test-api:9.4.1
+2026-12-03T03:35:00.0892312Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:aaptcompiler:9.4.1
+2026-12-03T03:35:00.0893075Z       > Repository MavenRepo is disabled due to earlier error below:
+2026-12-03T03:35:00.0893822Z          > Could not resolve org.glassfish.jaxb:jaxb-runtime:2.3.2.
+2026-12-03T03:35:00.0894596Z             > Could not get resource 'https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.pom'.
+2026-12-03T03:35:00.0895650Z                > Could not GET 'https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.pom'.
+2026-12-03T03:35:00.0896385Z                   > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0896930Z    > Could not resolve org.ow2.asm:asm:9.9.
+2026-12-03T03:35:00.0897250Z      Required by:
+2026-12-03T03:35:00.0897906Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:gradle-api:9.4.1
+2026-12-03T03:35:00.0898721Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0899604Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.lint:lint-typedef-remover:32.4.1
+2026-12-03T03:35:00.0900301Z       > Could not resolve org.ow2.asm:asm:9.9.
+2026-12-03T03:35:00.0900947Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom'.
+2026-12-03T03:35:00.0901663Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom'.
+2026-12-03T03:35:00.0902264Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0902773Z    > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
+2026-12-03T03:35:00.0903156Z      Required by:
+2026-12-03T03:35:00.0903995Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0904761Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools:sdklib:32.4.1
+2026-12-03T03:35:00.0905682Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.analytics-library:crash:32.4.1
+2026-12-03T03:35:00.0906382Z       > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
+2026-12-03T03:35:00.0907120Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'.
+2026-12-03T03:35:00.0908031Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'.
+2026-12-03T03:35:00.0908708Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0909153Z    > Could not resolve commons-io:commons-io:2.16.1.
+2026-12-03T03:35:00.0909487Z      Required by:
+2026-12-03T03:35:00.0909919Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0910762Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > androidx.databinding:databinding-compiler-common:9.4.1
+2026-12-03T03:35:00.0911466Z       > Could not resolve commons-io:commons-io:2.16.1.
+2026-12-03T03:35:00.0912482Z          > Could not get resource 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'.
+2026-12-03T03:35:00.0913633Z             > Could not GET 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'.
+2026-12-03T03:35:00.0914486Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0914974Z    > Could not resolve org.ow2.asm:asm-analysis:9.9.
+2026-12-03T03:35:00.0915317Z      Required by:
+2026-12-03T03:35:00.0916150Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0916732Z       > Could not resolve org.ow2.asm:asm-analysis:9.9.
+2026-12-03T03:35:00.0917459Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.9/asm-analysis-9.9.pom'.
+2026-12-03T03:35:00.0918385Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.9/asm-analysis-9.9.pom'.
+2026-12-03T03:35:00.0919066Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0919534Z    > Could not resolve org.ow2.asm:asm-commons:9.9.
+2026-12-03T03:35:00.0919884Z      Required by:
+2026-12-03T03:35:00.0920322Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0921551Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:builder:9.4.1
+2026-12-03T03:35:00.0922255Z       > Could not resolve org.ow2.asm:asm-commons:9.9.
+2026-12-03T03:35:00.0922957Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.pom'.
+2026-12-03T03:35:00.0924003Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.pom'.
+2026-12-03T03:35:00.0924695Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0925144Z    > Could not resolve org.ow2.asm:asm-util:9.9.
+2026-12-03T03:35:00.0925487Z      Required by:
+2026-12-03T03:35:00.0925915Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0926424Z       > Could not resolve org.ow2.asm:asm-util:9.9.
+2026-12-03T03:35:00.0927084Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.9/asm-util-9.9.pom'.
+2026-12-03T03:35:00.0927898Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.9/asm-util-9.9.pom'.
+2026-12-03T03:35:00.0928591Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0929076Z    > Could not resolve net.sf.jopt-simple:jopt-simple:4.9.
+2026-12-03T03:35:00.0929444Z      Required by:
+2026-12-03T03:35:00.0929888Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0930511Z       > Could not resolve net.sf.jopt-simple:jopt-simple:4.9.
+2026-12-03T03:35:00.0931283Z          > Could not get resource 'https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.pom'.
+2026-12-03T03:35:00.0932287Z             > Could not GET 'https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.pom'.
+2026-12-03T03:35:00.0933027Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0942670Z    > Could not resolve com.squareup:javapoet:1.13.0.
+2026-12-03T03:35:00.0943174Z      Required by:
+2026-12-03T03:35:00.0943857Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0944741Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > androidx.databinding:databinding-compiler-common:9.4.1
+2026-12-03T03:35:00.0945448Z       > Could not resolve com.squareup:javapoet:1.13.0.
+2026-12-03T03:35:00.0946440Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/squareup/javapoet/1.13.0/javapoet-1.13.0.pom'.
+2026-12-03T03:35:00.0947326Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/squareup/javapoet/1.13.0/javapoet-1.13.0.pom'.
+2026-12-03T03:35:00.0948000Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0948640Z    > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10.
+2026-12-03T03:35:00.0949060Z      Required by:
+2026-12-03T03:35:00.0949497Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0950102Z       > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10.
+2026-12-03T03:35:00.0951038Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.2.10/kotlin-gradle-plugin-2.2.10.pom'.
+2026-12-03T03:35:00.0952220Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.2.10/kotlin-gradle-plugin-2.2.10.pom'.
+2026-12-03T03:35:00.0953043Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0953756Z    > Could not resolve com.google.protobuf:protobuf-java:3.25.5.
+2026-12-03T03:35:00.0954174Z      Required by:
+2026-12-03T03:35:00.0954622Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0955441Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools:sdk-common:32.4.1
+2026-12-03T03:35:00.0956360Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.ddms:ddmlib:32.4.1
+2026-12-03T03:35:00.0957331Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:aaptcompiler:9.4.1
+2026-12-03T03:35:00.0958349Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:aapt2-proto:9.4.1-15978811
+2026-12-03T03:35:00.0959634Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:builder:9.4.1 > com.android.tools.analytics-library:tracker:32.4.1
+2026-12-03T03:35:00.0961167Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.analytics-library:shared:32.4.1 > com.android.tools.analytics-library:protos:32.4.1
+2026-12-03T03:35:00.0962149Z       > Could not resolve com.google.protobuf:protobuf-java:3.25.5.
+2026-12-03T03:35:00.0962975Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.pom'.
+2026-12-03T03:35:00.0964221Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.pom'.
+2026-12-03T03:35:00.0964975Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0965485Z    > Could not resolve com.google.protobuf:protobuf-java-util:3.25.5.
+2026-12-03T03:35:00.0965870Z      Required by:
+2026-12-03T03:35:00.0966291Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0966881Z       > Could not resolve com.google.protobuf:protobuf-java-util:3.25.5.
+2026-12-03T03:35:00.0967782Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom'.
+2026-12-03T03:35:00.0968945Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom'.
+2026-12-03T03:35:00.0969767Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0970230Z    > Could not resolve com.google.code.gson:gson:2.11.0.
+2026-12-03T03:35:00.0970616Z      Required by:
+2026-12-03T03:35:00.0971062Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0972177Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:builder:9.4.1
+2026-12-03T03:35:00.0973365Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.build:builder:9.4.1 > com.android.tools.build:manifest-merger:32.4.1
+2026-12-03T03:35:00.0974774Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools:sdk-common:32.4.1
+2026-12-03T03:35:00.0975619Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools:sdklib:32.4.1
+2026-12-03T03:35:00.0976655Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > com.android.tools.analytics-library:shared:32.4.1
+2026-12-03T03:35:00.0977734Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1 > androidx.databinding:databinding-compiler-common:9.4.1
+2026-12-03T03:35:00.0978543Z       > Could not resolve com.google.code.gson:gson:2.11.0.
+2026-12-03T03:35:00.0979262Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom'.
+2026-12-03T03:35:00.0980162Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom'.
+2026-12-03T03:35:00.0980837Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0981336Z    > Could not resolve com.google.crypto.tink:tink:1.7.0.
+2026-12-03T03:35:00.0981825Z      Required by:
+2026-12-03T03:35:00.0982800Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0983599Z       > Could not resolve com.google.crypto.tink:tink:1.7.0.
+2026-12-03T03:35:00.0984467Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'.
+2026-12-03T03:35:00.0985467Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'.
+2026-12-03T03:35:00.0986181Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0986868Z    > Could not resolve org.tensorflow:tensorflow-lite-metadata:0.2.0.
+2026-12-03T03:35:00.0987388Z      Required by:
+2026-12-03T03:35:00.0987967Z          buildscript of root project 'android' > com.android.tools.build:gradle:9.4.1
+2026-12-03T03:35:00.0988654Z       > Could not resolve org.tensorflow:tensorflow-lite-metadata:0.2.0.
+2026-12-03T03:35:00.0989656Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0.pom'.
+2026-12-03T03:35:00.0991061Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0.pom'.
+2026-12-03T03:35:00.0992021Z                > Received status code 429 from server: Too Many Requests
+2026-12-03T03:35:00.0992670Z > There are 37 more failures with identical causes.
+2026-12-03T03:35:00.0992931Z 
+2026-12-03T03:35:00.0993077Z * Try:
+2026-12-03T03:35:00.0993664Z > Run with --stacktrace option to get the stack trace.
+2026-12-03T03:35:00.0994265Z > Run with --info or --debug option to get more log output.
+2026-12-03T03:35:00.0994965Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-03T03:35:00.0995597Z > Get more help at https://help.gradle.org.
+2026-12-03T03:35:00.0995853Z 
+2026-12-03T03:35:00.0996044Z BUILD FAILED in 13s
+2026-12-03T03:35:00.5185424Z ##[error]Process completed with exit code 1.
+2026-12-03T03:35:00.5298358Z Post job cleanup.
+2026-12-03T03:35:00.6427741Z Post job cleanup.
+2026-12-03T03:35:00.7135100Z [command]/usr/bin/git version
+2026-12-03T03:35:00.7168987Z git version 2.56.1
+2026-12-03T03:35:00.7200621Z Temporarily overriding HOME='/home/runner/work/_temp/8967ec73-ed69-4bb2-887b-5d01a44fff7e' before making global git config changes
+2026-12-03T03:35:00.7201856Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T03:35:00.7204800Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/TTC/TTC
+2026-12-03T03:35:00.7247225Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T03:35:00.7280145Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T03:35:00.7584852Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T03:35:00.7613246Z http.https://github.com/.extraheader
+2026-12-03T03:35:00.7615550Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T03:35:00.7664138Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T03:35:00.7871001Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T03:35:00.7907257Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T03:35:00.8213350Z Cleaning up orphan processes
+2026-12-03T03:35:00.8442495Z Terminate orphan process: pid (2695) (java)
+2026-12-03T03:35:00.8512813Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
