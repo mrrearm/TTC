@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Download, KeyRound, Radio, X } from 'lucide-react';
+import { Check, Download, KeyRound, Radio, Trash2, X } from 'lucide-react';
 import { TTCIcon } from './TTCIcon';
 import { TTC_ICON_ARTWORK } from '../lib/demoPeers';
 import type { LocalProfile } from '../types/chat';
@@ -7,6 +7,8 @@ import type { LocalProfile } from '../types/chat';
 interface BrandSettingsModalProps {
   profile: LocalProfile;
   myFingerprint: string;
+  demoPeerCount?: number;
+  onRemoveDemoPeers?: () => void;
   onUpdateProfile: (next: LocalProfile) => void;
   onClose: () => void;
 }
@@ -14,6 +16,8 @@ interface BrandSettingsModalProps {
 export const BrandSettingsModal: React.FC<BrandSettingsModalProps> = ({
   profile,
   myFingerprint,
+  demoPeerCount = 0,
+  onRemoveDemoPeers,
   onUpdateProfile,
   onClose,
 }) => {
@@ -176,6 +180,17 @@ export const BrandSettingsModal: React.FC<BrandSettingsModalProps> = ({
                 <span>Salva impostazioni dispositivo</span>
               )}
             </button>
+
+            {demoPeerCount > 0 && onRemoveDemoPeers && (
+              <button
+                type="button"
+                onClick={onRemoveDemoPeers}
+                className="flex w-full min-h-[42px] items-center justify-center gap-2 rounded-xl border border-red-500/25 bg-red-500/10 px-4 py-2 text-xs font-medium text-red-300 hover:bg-red-500/20 transition-colors cursor-pointer"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                <span>Elimina tutte le chat di esempio ({demoPeerCount})</span>
+              </button>
+            )}
           </form>
         </div>
       </div>

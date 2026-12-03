@@ -5,6 +5,8 @@ const DB_VERSION = 1;
 const STORE_MESSAGES = 'messages';
 const PROFILE_KEY = 'ttc_local_profile_v1';
 const VERIFIED_PEERS_KEY = 'ttc_verified_peers_v1';
+const DELETED_PEERS_KEY = 'ttc_deleted_peers_v1';
+const DEMO_SEEDED_KEY = 'ttc_demo_seeded_v1';
 
 function openDatabase(): Promise<IDBDatabase | null> {
   if (typeof indexedDB === 'undefined') {
@@ -79,6 +81,42 @@ export function loadVerifiedPeerIds(): Set<string> {
 export function saveVerifiedPeerIds(ids: Set<string>): void {
   try {
     localStorage.setItem(VERIFIED_PEERS_KEY, JSON.stringify(Array.from(ids)));
+  } catch {
+    // Ignore
+  }
+}
+
+export function loadDeletedPeerIds(): Set<string> {
+  try {
+    const raw = localStorage.getItem(DELETED_PEERS_KEY);
+    if (raw) {
+      return new Set(JSON.parse(raw) as string[]);
+    }
+  } catch {
+    // Ignore
+  }
+  return new Set();
+}
+
+export function saveDeletedPeerIds(ids: Set<string>): void {
+  try {
+    localStorage.setItem(DELETED_PEERS_KEY, JSON.stringify(Array.from(ids)));
+  } catch {
+    // Ignore
+  }
+}
+
+export function hasSeededInitialDemo(): boolean {
+  try {
+    return localStorage.getItem(DEMO_SEEDED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function markInitialDemoSeeded(): void {
+  try {
+    localStorage.setItem(DEMO_SEEDED_KEY, '1');
   } catch {
     // Ignore
   }

@@ -39,9 +39,13 @@ import {
 } from './lib/demoPeers';
 import {
   clearPeerMessagesOffline,
+  hasSeededInitialDemo,
   loadAllMessagesOffline,
+  loadDeletedPeerIds,
   loadLocalProfile,
   loadVerifiedPeerIds,
+  markInitialDemoSeeded,
+  saveDeletedPeerIds,
   saveLocalProfile,
   saveMessageOffline,
   saveVerifiedPeerIds,
@@ -142,6 +146,7 @@ export default function App() {
   const rtcSessionsRef = useRef<Map<string, OfflineRtcSession>>(new Map());
   const channelRef = useRef<LocalProximityChannel | null>(null);
   const verifiedSetRef = useRef<Set<string>>(loadVerifiedPeerIds());
+  const deletedPeersRef = useRef<Set<string>>(loadDeletedPeerIds());
   const selectedPeerIdRef = useRef<string | null>(selectedPeerId);
 
   useEffect(() => {
@@ -243,11 +248,14 @@ export default function App() {
       identityRef.current = idBundle;
       setIdentity(idBundle);
 
-      // Initialize real cryptographic demo nearby nodes
-      const nodes = await createNearbyDemoNodes(idBundle.publicKeyJwk, verifiedSetRef.current);
+      // Initialize real cryptographic demo nearby nodes (excluding any the user deleted)
+      const allDemoNodes = await createNearbyDemoNodes(idBundle.publicKeyJwk, verifiedSetRef.current);
       if (!active) return;
 
-      for (const node of nodes) {
+      const deletedSet = deletedPeersRef.current;
+      const visibleNodes = allDemoNodes.filter((n) => !deletedSet.has(n.peer.id));
+
+      for (const node of visibleNodes) {
         demoNodesRef.current.set(node.peer.id, node);
         if (node.peer.publicKeyJwk) {
           const shared = await deriveSharedAesKey(
@@ -258,10 +266,21 @@ export default function App() {
         }
       }
 
-      // Seed an authentic initial encrypted conversation for Elena if none stored yet
-      const initialMsgs = { ...storedMessages };
-      const elenaNode = nodes[0];
-      if (!initialMsgs[elenaNode.peer.id] || initialMsgs[elenaNode.peer.id].length === 0) {
+      // Filter out any orphaned messages belonging to deleted chats
+      const initialMsgs: Record<string, ChatMessage[]> = {};
+      for (const [pid, list] of Object.entries(storedMessages)) {
+        if (!deletedSet.has(pid)) {
+          initialMsgs[pid] = list;
+        }
+      }
+
+      // Seed an authentic initial encrypted conversation for Elena ONCE on first install only
+      const elenaNode = visibleNodes.find((n) => n.peer.id === 'demo-elena');
+      if (
+        elenaNode &&
+        !hasSeededInitialDemo() &&
+        (!initialMsgs[elenaNode.peer.id] || initialMsgs[elenaNode.peer.id].length === 0)
+      ) {
         const elenaShared = sharedKeysRef.current.get(elenaNode.peer.id);
         const now = Date.now();
         let welcomeCipher = '8A4F2C90E1B73D12';
@@ -335,10 +354,11 @@ export default function App() {
         for (const m of seeded) {
           void saveMessageOffline(m);
         }
+        markInitialDemoSeeded();
       }
 
       setMessagesByPeer(initialMsgs);
-      setPeers(nodes.map((n) => n.peer));
+      setPeers(visibleNodes.map((n) => n.peer));
 
       // Open real zero-internet LocalProximityChannel (BroadcastChannel)
       const channel = new LocalProximityChannel();
@@ -472,6 +492,10 @@ export default function App() {
       const addedPeers: PeerDevice[] = [];
       for (const dev of outcome.discoveredDevices) {
         const cleanId = `ble-${dev.id.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()}`;
+        if (deletedPeersRef.current.has(cleanId)) {
+          deletedPeersRef.current.delete(cleanId);
+          saveDeletedPeerIds(deletedPeersRef.current);
+        }
         const sessionIdentity = await generateIdentityKeyPair();
         const [shared, safety] = await Promise.all([
           deriveSharedAesKey(identityRef.current.keyPair.privateKey, sessionIdentity.publicKeyJwk),
@@ -509,6 +533,10 @@ export default function App() {
     }
 
     if (outcome.status === 'connected' && outcome.deviceId) {
+      if (deletedPeersRef.current.has(outcome.deviceId)) {
+        deletedPeersRef.current.delete(outcome.deviceId);
+        saveDeletedPeerIds(deletedPeersRef.current);
+      }
       // Generate session key bundle for the paired BLE peer
       const bleSessionIdentity = await generateIdentityKeyPair();
       const [shared, safety] = await Promise.all([
@@ -566,6 +594,10 @@ export default function App() {
     session: OfflineRtcSession
   ) => {
     if (!identityRef.current) return;
+    if (deletedPeersRef.current.has(remotePeer.id)) {
+      deletedPeersRef.current.delete(remotePeer.id);
+      saveDeletedPeerIds(deletedPeersRef.current);
+    }
     rtcSessionsRef.current.set(remotePeer.id, session);
 
     const [shared, safety] = await Promise.all([
@@ -850,8 +882,63 @@ export default function App() {
 
   const handleClearHistory = async (peerId: string) => {
     await clearPeerMessagesOffline(peerId);
-    setMessagesByPeer((prev) => ({ ...prev, [peerId]: [] }));
+
+    const nextDeleted = new Set(deletedPeersRef.current);
+    nextDeleted.add(peerId);
+    deletedPeersRef.current = nextDeleted;
+    saveDeletedPeerIds(nextDeleted);
+    markInitialDemoSeeded();
+
     disconnectBluetoothDevice(peerId);
+    const rtc = rtcSessionsRef.current.get(peerId);
+    if (rtc) {
+      rtc.close();
+      rtcSessionsRef.current.delete(peerId);
+    }
+    sharedKeysRef.current.delete(peerId);
+    demoNodesRef.current.delete(peerId);
+
+    setMessagesByPeer((prev) => {
+      const next = { ...prev };
+      delete next[peerId];
+      return next;
+    });
+    setPeers((prev) => prev.filter((p) => p.id !== peerId));
+    setShowSecurityDrawer(false);
+    if (selectedPeerIdRef.current === peerId) {
+      setSelectedPeerId(null);
+      setViewMode('radar');
+      setMobileScreen('list');
+    }
+  };
+
+  const handleRemoveDemoPeers = async () => {
+    const demoIds = peers.filter((p) => p.transport === 'demo-nearby').map((p) => p.id);
+    const nextDeleted = new Set(deletedPeersRef.current);
+    for (const id of demoIds) {
+      await clearPeerMessagesOffline(id);
+      nextDeleted.add(id);
+      sharedKeysRef.current.delete(id);
+      demoNodesRef.current.delete(id);
+    }
+    deletedPeersRef.current = nextDeleted;
+    saveDeletedPeerIds(nextDeleted);
+    markInitialDemoSeeded();
+
+    setMessagesByPeer((prev) => {
+      const next = { ...prev };
+      for (const id of demoIds) {
+        delete next[id];
+      }
+      return next;
+    });
+    setPeers((prev) => prev.filter((p) => p.transport !== 'demo-nearby'));
+    if (selectedPeerIdRef.current && demoIds.includes(selectedPeerIdRef.current)) {
+      setSelectedPeerId(null);
+      setShowSecurityDrawer(false);
+      setViewMode('radar');
+      setMobileScreen('list');
+    }
   };
 
   const handleUpdateProfile = (next: LocalProfile) => {
@@ -999,15 +1086,26 @@ export default function App() {
             </div>
 
             {filteredPeers.length === 0 ? (
-              <div className="px-4 py-10 text-center">
-                <p className="text-sm text-slate-400">Nessun dispositivo corrispondente.</p>
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="mt-2 text-xs font-medium text-[#00E5CC] hover:text-[#5CFCEB] cursor-pointer"
-                >
-                  Mostra tutti
-                </button>
+              <div className="px-4 py-10 text-center space-y-2">
+                {searchQuery.trim() ? (
+                  <>
+                    <p className="text-sm text-slate-400">Nessun dispositivo corrispondente.</p>
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      className="text-xs font-medium text-[#00E5CC] hover:text-[#5CFCEB] cursor-pointer"
+                    >
+                      Mostra tutti
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-sm font-medium text-slate-300">Nessuna chat salvata</p>
+                    <p className="text-xs text-slate-500 leading-relaxed">
+                      Avvia una scansione Bluetooth oppure abbina un dispositivo vicino tramite Codice / QR.
+                    </p>
+                  </>
+                )}
               </div>
             ) : (
               <div className="space-y-1">
@@ -1214,6 +1312,8 @@ export default function App() {
         <BrandSettingsModal
           profile={profile}
           myFingerprint={identity?.fingerprint || 'Generazione...'}
+          demoPeerCount={peers.filter((p) => p.transport === 'demo-nearby').length}
+          onRemoveDemoPeers={handleRemoveDemoPeers}
           onUpdateProfile={handleUpdateProfile}
           onClose={() => setShowSettingsModal(false)}
         />
