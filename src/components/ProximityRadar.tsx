@@ -1,6 +1,7 @@
 import React from 'react';
 import { Bluetooth, BluetoothSearching, Link2, Lock, Radio, ShieldCheck, Smartphone } from 'lucide-react';
 import type { PeerDevice } from '../types/chat';
+import { isNativeAndroidApp } from '../lib/transport';
 
 interface ProximityRadarProps {
   peers: PeerDevice[];
@@ -44,6 +45,7 @@ export const ProximityRadar: React.FC<ProximityRadarProps> = ({
   onOpenOfflinePairing,
   onOpenSecondDeviceTip,
 }) => {
+  const isNativeApk = isNativeAndroidApp();
   // Position discovered peers smoothly around the radar circumference
   const radarPositions = [
     { x: 24, y: 27 },
@@ -104,15 +106,16 @@ export const ProximityRadar: React.FC<ProximityRadarProps> = ({
                 Apri impostazioni Bluetooth
               </button>
             ) : (
-              !bleSupported && (
-                <button
-                  type="button"
-                  onClick={onOpenSecondDeviceTip}
-                  className="text-xs font-medium text-[#00E5CC] hover:text-[#5CFCEB] whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  Testa con 2 schede
-                </button>
-              )
+              !bleSupported &&
+                !isNativeApk && (
+                  <button
+                    type="button"
+                    onClick={onOpenSecondDeviceTip}
+                    className="text-xs font-medium text-[#00E5CC] hover:text-[#5CFCEB] whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Testa con 2 schede
+                  </button>
+                )
             )}
           </div>
         )}
@@ -236,14 +239,16 @@ export const ProximityRadar: React.FC<ProximityRadarProps> = ({
                   Ogni sessione genera chiavi effimere ECDH P-256 con cifratura AES-256-GCM. Foto, video e documenti vengono cifrati sul dispositivo prima dell’invio.
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={onOpenSecondDeviceTip}
-                className="flex w-full min-h-[42px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#1A1F28] px-3 py-2 text-xs font-medium text-slate-200 hover:border-[#00E5CC]/40 hover:text-white transition-colors cursor-pointer"
-              >
-                <Smartphone className="h-3.5 w-3.5 text-[#00E5CC]" />
-                <span>Prova connessione reale tra due schede</span>
-              </button>
+              {!isNativeApk && (
+                <button
+                  type="button"
+                  onClick={onOpenSecondDeviceTip}
+                  className="flex w-full min-h-[42px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#1A1F28] px-3 py-2 text-xs font-medium text-slate-200 hover:border-[#00E5CC]/40 hover:text-white transition-colors cursor-pointer"
+                >
+                  <Smartphone className="h-3.5 w-3.5 text-[#00E5CC]" />
+                  <span>Prova connessione reale tra due schede</span>
+                </button>
+              )}
             </div>
           </div>
         </div>

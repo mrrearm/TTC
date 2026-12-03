@@ -74,7 +74,7 @@ jobs:
             echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
             echo "title=Tap To Chat Android APK (${GITHUB_REF_NAME})" >> "$GITHUB_OUTPUT"
           else
-            echo "tag=apk-build-${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+            echo "tag=latest-apk" >> "$GITHUB_OUTPUT"
             echo "title=Tap To Chat Android APK (Build ${GITHUB_RUN_NUMBER})" >> "$GITHUB_OUTPUT"
           fi
 
@@ -86,11 +86,12 @@ jobs:
           retention-days: 90
 
       - name: Publish APK to GitHub Releases
-        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.create_release == true)
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.create_release == true)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: "${{ steps.release_meta.outputs.tag }}"
           name: "${{ steps.release_meta.outputs.title }}"
+          make_latest: true
           body: |
             ### Tap To Chat (TTC) — APK Android
             Messaggistica Bluetooth offline con crittografia end-to-end (ECDH P-256 + AES-256-GCM) per messaggi, immagini, video e file.

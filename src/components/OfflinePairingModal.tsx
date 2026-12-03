@@ -5,6 +5,7 @@ import {
   acceptOfflineRtcOffer,
   completeOfflineRtcAnswer,
   createOfflineRtcOffer,
+  isNativeAndroidApp,
   type OfflineRtcSession,
 } from '../lib/transport';
 import type { EncryptedEnvelope, LocalProfile } from '../types/chat';
@@ -29,7 +30,10 @@ export const OfflinePairingModal: React.FC<OfflinePairingModalProps> = ({
   onRtcConnected,
   onIncomingRtcEnvelope,
 }) => {
-  const [tab, setTab] = useState<'create' | 'join' | 'tabs'>(initialTab);
+  const isNativeApk = isNativeAndroidApp();
+  const [tab, setTab] = useState<'create' | 'join' | 'tabs'>(
+    isNativeApk && initialTab === 'tabs' ? 'create' : initialTab
+  );
   const [offerCode, setOfferCode] = useState('');
   const [offerQr, setOfferQr] = useState<string | null>(null);
   const [pendingSession, setPendingSession] = useState<OfflineRtcSession | null>(null);
@@ -189,7 +193,9 @@ export const OfflinePairingModal: React.FC<OfflinePairingModalProps> = ({
 
         {/* Mode Tabs */}
         <div className="px-6 pt-4">
-          <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#090B0E] p-1 border border-white/[0.06]">
+          <div
+            className={`grid ${isNativeApk ? 'grid-cols-2' : 'grid-cols-3'} gap-1 rounded-xl bg-[#090B0E] p-1 border border-white/[0.06]`}
+          >
             <button
               type="button"
               onClick={() => setTab('create')}
@@ -208,15 +214,17 @@ export const OfflinePairingModal: React.FC<OfflinePairingModalProps> = ({
             >
               Accetta Invito
             </button>
-            <button
-              type="button"
-              onClick={() => setTab('tabs')}
-              className={`min-h-[38px] rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                tab === 'tabs' ? 'bg-[#1A1F28] text-white' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              Test 2 Schede
-            </button>
+            {!isNativeApk && (
+              <button
+                type="button"
+                onClick={() => setTab('tabs')}
+                className={`min-h-[38px] rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  tab === 'tabs' ? 'bg-[#1A1F28] text-white' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                Test 2 Schede
+              </button>
+            )}
           </div>
         </div>
 
@@ -347,7 +355,7 @@ export const OfflinePairingModal: React.FC<OfflinePairingModalProps> = ({
             </div>
           )}
 
-          {tab === 'tabs' && (
+          {!isNativeApk && tab === 'tabs' && (
             <div className="space-y-4">
               <div className="flex items-start gap-3 rounded-xl border border-[#00E5CC]/20 bg-[#090B0E] p-4">
                 <Radio className="h-5 w-5 text-[#00E5CC] shrink-0 mt-0.5" />

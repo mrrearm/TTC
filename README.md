@@ -20,6 +20,16 @@ Il repository include già la configurazione **Capacitor Android** (`capacitor.c
 
 ---
 
+## Pubblicare la Pagina Web su GitHub Pages (Automatico)
+
+Il workflow `.github/workflows/deploy-web-pages.yml` pubblica automaticamente la pagina web di presentazione e la Web App di Tap To Chat (con pulsante di download diretto collegato all'ultima APK su Releases):
+
+1. Su GitHub apri **Settings → Pages**.
+2. Alla voce **Build and deployment → Source**, seleziona **GitHub Actions**.
+3. Al prossimo push su `main` (oppure avviando manualmente **Deploy Tap To Chat Web Page** dalla scheda **Actions**), il sito sarà online su `https://<tuo-utente>.github.io/<nome-repo>/`.
+
+---
+
 ## Sviluppo locale
 
 ```bash

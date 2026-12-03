@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Download, Share, X } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+import { isNativeAndroidApp } from '../lib/transport';
 import { TTCIcon } from './TTCIcon';
 
 interface PWAInstallButtonProps {
@@ -15,7 +16,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
 
-  if (isInstalled) {
+  if (isInstalled || isNativeAndroidApp()) {
     return null;
   }
 

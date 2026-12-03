@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bluetooth,
+  Globe,
   Link2,
   Lock,
   MessageSquare,
@@ -12,6 +13,7 @@ import {
 } from 'lucide-react';
 import { BrandSettingsModal } from './components/BrandSettingsModal';
 import { ChatThread } from './components/ChatThread';
+import { LandingPage } from './components/LandingPage';
 import { OfflinePairingModal } from './components/OfflinePairingModal';
 import { ProximityRadar } from './components/ProximityRadar';
 import { PWAInstallButton } from './components/PWAInstallButton';
@@ -65,7 +67,22 @@ import type {
 
 export default function App() {
   const isOnline = useOnlineStatus();
+  const isNativeApk = useMemo(() => isNativeAndroidApp(), []);
   const bleSupported = useMemo(() => isWebBluetoothSupported(), []);
+
+  const [surfaceMode, setSurfaceMode] = useState<'landing' | 'app'>(() => {
+    if (isNativeAndroidApp()) return 'app';
+    if (typeof window === 'undefined') return 'landing';
+    const isStandalone =
+      window.matchMedia?.('(display-mode: standalone)').matches ||
+      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+    if (isStandalone) return 'app';
+    const params = new URLSearchParams(window.location.search);
+    if (window.location.hash === '#app' || params.get('app') === '1') {
+      return 'app';
+    }
+    return 'landing';
+  });
 
   const [profile, setProfile] = useState<LocalProfile>(() => loadLocalProfile());
   const [identity, setIdentity] = useState<IdentityKeyBundle | null>(null);
@@ -74,6 +91,40 @@ export default function App() {
   const [selectedPeerId, setSelectedPeerId] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<'radar' | 'chat'>('radar');
   const [mobileScreen, setMobileScreen] = useState<'list' | 'radar' | 'chat'>('list');
+
+  useEffect(() => {
+    if (isNativeApk || typeof window === 'undefined') return;
+    const onHashChange = () => {
+      if (window.location.hash === '#app') {
+        setSurfaceMode('app');
+      } else if (window.location.hash === '' || window.location.hash === '#top') {
+        setSurfaceMode('landing');
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [isNativeApk]);
+
+  const handleOpenWebApp = useCallback((initialView?: 'radar' | 'list') => {
+    setSurfaceMode('app');
+    if (initialView === 'radar') {
+      setViewMode('radar');
+      setMobileScreen('radar');
+    } else if (initialView === 'list') {
+      setMobileScreen('list');
+    }
+    if (typeof window !== 'undefined' && window.location.hash !== '#app') {
+      window.history.pushState(null, '', '#app');
+    }
+  }, []);
+
+  const handleBackToLanding = useCallback(() => {
+    setSurfaceMode('landing');
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', window.location.pathname + window.location.search);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [isScanningBle, setIsScanningBle] = useState(false);
@@ -837,6 +888,10 @@ export default function App() {
     return { text, time: formatClock(last.timestamp) };
   };
 
+  if (surfaceMode === 'landing' && !isNativeApk) {
+    return <LandingPage onOpenWebApp={handleOpenWebApp} />;
+  }
+
   return (
     <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#090B0E] text-[#F1F5F9] pt-safe pb-safe-root px-safe">
       {/* Main Split Workspace */}
@@ -860,14 +915,27 @@ export default function App() {
               </span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setShowSettingsModal(true)}
-              aria-label="Impostazioni dispositivo e icona TTC"
-              className="flex min-h-[42px] min-w-[42px] items-center justify-center rounded-xl text-slate-400 hover:bg-white/5 hover:text-[#00E5CC] transition-colors cursor-pointer"
-            >
-              <Settings className="h-5 w-5" />
-            </button>
+            <div className="flex items-center gap-1 shrink-0">
+              {!isNativeApk && (
+                <button
+                  type="button"
+                  onClick={handleBackToLanding}
+                  title="Torna alla pagina web"
+                  aria-label="Torna alla pagina web di Tap To Chat"
+                  className="flex min-h-[42px] min-w-[42px] items-center justify-center rounded-xl text-slate-400 hover:bg-white/5 hover:text-[#00E5CC] transition-colors cursor-pointer"
+                >
+                  <Globe className="h-5 w-5" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowSettingsModal(true)}
+                aria-label="Impostazioni dispositivo e icona TTC"
+                className="flex min-h-[42px] min-w-[42px] items-center justify-center rounded-xl text-slate-400 hover:bg-white/5 hover:text-[#00E5CC] transition-colors cursor-pointer"
+              >
+                <Settings className="h-5 w-5" />
+              </button>
+            </div>
           </div>
 
           {/* Search & Desktop View Switcher */}

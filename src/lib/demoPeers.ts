@@ -8,9 +8,13 @@ import {
 } from './crypto';
 import type { DecryptedMessageBody, EncryptedEnvelope, PeerDevice } from '../types/chat';
 
-export const TTC_ICON_ARTWORK = '/src/assets/images/ttc_app_icon_1796244551501.jpg';
-export const SAMPLE_ARCH_PHOTO = '/src/assets/images/sample_architecture_photo_1796244554403.jpg';
-export const SAMPLE_MOUNTAIN_PHOTO = '/src/assets/images/sample_mountain_photo_1796244555963.jpg';
+import ttcIconArtwork from '../assets/images/ttc_app_icon_1796244551501.jpg';
+import sampleArchPhoto from '../assets/images/sample_architecture_photo_1796244554403.jpg';
+import sampleMountainPhoto from '../assets/images/sample_mountain_photo_1796244555963.jpg';
+
+export const TTC_ICON_ARTWORK = ttcIconArtwork;
+export const SAMPLE_ARCH_PHOTO = sampleArchPhoto;
+export const SAMPLE_MOUNTAIN_PHOTO = sampleMountainPhoto;
 
 export interface SimulatedNearbyNode {
   peer: PeerDevice;
