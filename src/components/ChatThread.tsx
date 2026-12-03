@@ -479,7 +479,7 @@ export const ChatThread: React.FC<ChatThreadProps> = ({
       {/* Composer Footer */}
       <form
         onSubmit={handleSubmit}
-        className="shrink-0 border-t border-white/[0.07] bg-[#12151B] px-3 py-3 sm:px-5 pb-safe"
+        className="shrink-0 border-t border-white/[0.07] bg-[#12151B] px-3 py-3 sm:px-5"
       >
         <input
           ref={imageInputRef}

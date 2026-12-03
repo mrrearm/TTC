@@ -838,7 +838,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#090B0E] text-[#F1F5F9] pt-safe px-safe">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#090B0E] text-[#F1F5F9] pt-safe pb-safe-root px-safe">
       {/* Main Split Workspace */}
       <div className="flex flex-1 min-h-0 overflow-hidden">
         {/* LEFT NAVIGATION & PEER RAIL */}
@@ -1092,7 +1092,7 @@ export default function App() {
       {mobileScreen !== 'chat' && (
         <nav
           aria-label="Navigazione principale mobile"
-          className="grid grid-cols-3 lg:hidden shrink-0 h-16 pb-safe border-t border-white/[0.08] bg-[#12151B]/95 backdrop-blur-md"
+          className="grid grid-cols-3 lg:hidden shrink-0 h-16 border-t border-white/[0.08] bg-[#12151B]/95 backdrop-blur-md"
         >
           <button
             type="button"
